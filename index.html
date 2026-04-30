@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Face Center — square headshots, perfectly framed</title>
+  <meta name="description" content="Drop headshots, get back square photos with the face perfectly centered. Cover-fit zoom, no padding, no white bars. Runs in your browser — your photos never leave your device." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='70' font-size='70' text-anchor='middle'%3E%E2%97%89%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="hero">
+    <h1>Face Center</h1>
+    <p class="tagline">
+      Drop headshots, get back square photos with the face perfectly framed.
+      Bulk + ZIP supported. Runs entirely in your browser — your photos never leave your device.
+    </p>
+  </header>
+
+  <main>
+    <section class="settings-section">
+      <details class="settings">
+        <summary>
+          <span class="summary-label">Settings</span>
+          <span class="summary-meta" id="settingsMeta">1200×1200 · face 42% · original format</span>
+        </summary>
+        <div class="settings-grid">
+          <label>
+            <span class="label-row">
+              <span>Output size</span>
+              <output id="sizeOut">1200</output>
+            </span>
+            <input type="range" id="size" min="400" max="2400" step="100" value="1200" />
+            <small>Width and height of the square output, in pixels.</small>
+          </label>
+
+          <label>
+            <span class="label-row">
+              <span>Face fraction</span>
+              <output id="faceFracOut">0.42</output>
+            </span>
+            <input type="range" id="faceFrac" min="0.20" max="0.70" step="0.01" value="0.42" />
+            <small>How much of the canvas height the face fills. Higher = tighter zoom.</small>
+          </label>
+
+          <label>
+            <span class="label-row">
+              <span>Eye-line position</span>
+              <output id="eyeYOut">0.45</output>
+            </span>
+            <input type="range" id="eyeY" min="0.30" max="0.60" step="0.01" value="0.45" />
+            <small>Vertical position of the eye line, from top of canvas. 0.5 = dead center.</small>
+          </label>
+
+          <label>
+            <span>Output format</span>
+            <select id="format">
+              <option value="original">Keep original</option>
+              <option value="image/png">Force PNG</option>
+              <option value="image/jpeg">Force JPEG</option>
+              <option value="image/webp">Force WebP</option>
+            </select>
+            <small>"Keep original" preserves each input's format. JPEG/WebP for smaller files.</small>
+          </label>
+
+          <label id="qualityLabel">
+            <span class="label-row">
+              <span>Quality</span>
+              <output id="qualityOut">92</output>
+            </span>
+            <input type="range" id="quality" min="60" max="100" step="1" value="92" />
+            <small>Only applies to JPEG and WebP outputs.</small>
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <section id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Drop images or click to upload">
+      <div class="drop-content">
+        <svg class="drop-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 class="drop-title">Drop images or ZIPs here</h2>
+        <p class="drop-sub">…or click to browse</p>
+        <p class="drop-formats">JPG · PNG · WEBP · GIF · BMP · TIFF · HEIC · ZIP</p>
+      </div>
+      <input type="file" id="fileInput" accept="image/*,.zip,.heic,.heif,.tif,.tiff" multiple hidden />
+    </section>
+
+    <section id="status" class="status hidden">
+      <div class="status-row">
+        <span id="statusText">Preparing…</span>
+        <span id="statusCounter"></span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="results-header">
+        <div>
+          <h2 id="resultsTitle">Processed</h2>
+          <p id="resultsSummary" class="results-summary"></p>
+        </div>
+        <div class="results-actions">
+          <button id="downloadBtn" class="btn btn-primary" disabled>Download ZIP</button>
+          <button id="resetBtn" class="btn btn-secondary">Process more</button>
+        </div>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div id="errors" class="errors hidden">
+        <h3>Skipped</h3>
+        <ul id="errorList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Face detection powered by
+      <a href="https://developers.google.com/mediapipe/solutions/vision/face_detector" target="_blank" rel="noopener">MediaPipe</a>.
+      All processing happens in your browser. No uploads. No tracking.
+    </p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
